@@ -1,0 +1,137 @@
+﻿GNSS / External GPS Sensor Diagnostic Report
+Generated local time: 2026-10-11 21:26:19 +05:30
+Output file: C:\Users\RESERACHER\Downloads\gnss_sensor_result_20261011_212619.txt
+
+============================================================
+Computer Information
+============================================================
+Computer name: DESKTOP-PU1C5TL
+User: RESERACHER
+Manufacturer: HP
+Model: HP Notebook
+OS: Microsoft Windows 10 Home
+OS version: 10.0.19044
+OS architecture: 64-bit
+
+============================================================
+Detected Serial / USB Devices
+============================================================
+COM ports detected: COM3
+
+Name: AMD USB 3.0 eXtensible Host Controller - 1.0 (Microsoft)
+Manufacturer: Generic USB xHCI Host Controller
+Status: OK
+PNPDeviceID: PCI\VEN_1022&DEV_7814&SUBSYS_81F5103C&REV_11\3&2411E6FE&0&80
+
+Name: Generic USB Hub
+Manufacturer: (Generic USB Hub)
+Status: OK
+PNPDeviceID: USB\VID_0438&PID_7900\5&12394185&0&1
+
+Name: Generic USB Hub
+Manufacturer: (Generic USB Hub)
+Status: OK
+PNPDeviceID: USB\VID_0438&PID_7900\5&6592791&0&1
+
+Name: Standard Enhanced PCI to USB Host Controller
+Manufacturer: (Standard USB Host Controller)
+Status: OK
+PNPDeviceID: PCI\VEN_1022&DEV_7808&SUBSYS_81F5103C&REV_39\3&2411E6FE&0&90
+
+Name: Standard Enhanced PCI to USB Host Controller
+Manufacturer: (Standard USB Host Controller)
+Status: OK
+PNPDeviceID: PCI\VEN_1022&DEV_7808&SUBSYS_81F5103C&REV_39\3&2411E6FE&0&98
+
+Name: USB Composite Device
+Manufacturer: (Standard USB Host Controller)
+Status: OK
+PNPDeviceID: USB\VID_03F0&PID_564A\5&1708D8D8&0&4
+
+Name: USB Composite Device
+Manufacturer: (Standard USB Host Controller)
+Status: OK
+PNPDeviceID: USB\VID_05C8&PID_038F\200901010001
+
+Name: USB Input Device
+Manufacturer: (Standard system devices)
+Status: OK
+PNPDeviceID: USB\VID_03F0&PID_564A&MI_01\6&300D983&0&0001
+
+Name: USB Input Device
+Manufacturer: (Standard system devices)
+Status: OK
+PNPDeviceID: USB\VID_03F0&PID_564A&MI_00\6&300D983&0&0000
+
+Name: USB Root Hub
+Manufacturer: (Standard USB Host Controller)
+Status: OK
+PNPDeviceID: USB\ROOT_HUB20\4&42D379E&0
+
+Name: USB Root Hub
+Manufacturer: (Standard USB Host Controller)
+Status: OK
+PNPDeviceID: USB\ROOT_HUB20\4&1A6AB97C&0
+
+Name: USB Root Hub (USB 3.0)
+Manufacturer: (Standard USB HUBs)
+Status: OK
+PNPDeviceID: USB\ROOT_HUB30\4&102652D7&0&0
+
+Name: USB-Enhanced-SERIAL CH343 (COM3)
+Manufacturer: wch.cn
+Status: OK
+PNPDeviceID: USB\VID_1A86&PID_55D3\5B44000404
+
+============================================================
+Live GNSS Capture
+============================================================
+Selected port: C
+Capture duration per baud rate: 25 seconds
+Baud rates to try: 9600, 115200, 38400, 57600, 4800
+
+Trying 9600 baud...
+Capture error at 9600 baud: Exception calling "Open" with "0" argument(s): "The given port name does not start with COM/com or does not resolve to a valid serial port.
+Parameter name: portName"
+
+Trying 115200 baud...
+Capture error at 115200 baud: Exception calling "Open" with "0" argument(s): "The given port name does not start with COM/com or does not resolve to a valid serial port.
+Parameter name: portName"
+
+Trying 38400 baud...
+Capture error at 38400 baud: Exception calling "Open" with "0" argument(s): "The given port name does not start with COM/com or does not resolve to a valid serial port.
+Parameter name: portName"
+
+Trying 57600 baud...
+Capture error at 57600 baud: Exception calling "Open" with "0" argument(s): "The given port name does not start with COM/com or does not resolve to a valid serial port.
+Parameter name: portName"
+
+Trying 4800 baud...
+Capture error at 4800 baud: Exception calling "Open" with "0" argument(s): "The given port name does not start with COM/com or does not resolve to a valid serial port.
+Parameter name: portName"
+Successful baud rate: not found
+
+============================================================
+Parsed GNSS Summary
+============================================================
+No live GNSS/NMEA data was captured.
+Possible reasons:
+- The sensor is not connected.
+- The wrong COM port was selected.
+- The sensor uses a baud rate not listed in this script.
+- Another application already has the COM port open.
+- The device needs its driver installed.
+
+============================================================
+Fix Quality Reference
+============================================================
+GGA fix quality common values:
+0 = Invalid/no fix
+1 = Standard standalone GNSS/GPS fix
+2 = DGPS corrected fix
+4 = RTK fixed
+5 = RTK float
+
+RMC status: A usually means active/valid, V usually means void/warning.
+RMC mode: A usually means autonomous, D differential, E estimated, N not valid.
+Blank GSV CN0/SNR values usually mean the satellite is listed but not producing a usable tracked signal.

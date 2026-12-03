@@ -1,0 +1,54 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  windows-exe:
+    name: Windows installer EXE
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build single installer EXE
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(.+)$').Matches.Groups[1].Value.Trim()
+          $env:APP_VERSION = $version
+          $env:BUILD_DIR = "${{ github.workspace }}\build\windows\x64"
+          "APP_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "BUILD_DIR=$env:BUILD_DIR" | Out-File -FilePath $env:GITHUB_ENV -Append
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" windows\installer.iss
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: GNSS-TrackMap-Setup.exe
+          path: build/windows/x64/installer/GNSS-TrackMap-Setup.exe
+          if-no-files-found: error
